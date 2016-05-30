@@ -7,7 +7,18 @@ Assume the URI `/people/` represents a collection of address book entries. `GET`
 Pretty standard stuff, right? The problem is that all this knowledge currently only exists in your head. When you actually perform operations on the collection in your code you are usually manually building your `GET`s and your `POST`s while serializing and deserializing message bodies to and from JSON.
 
 ```java
-// TODO
+Executor executor = Executor.newInstance();
+ObjectMapper mapper = new ObjectMapper();
+
+Response peopleResponse = executor.execute(Request.Get("http://myservice/people"));
+JavaType collectionType = mapper.getTypeFactory().constructCollectionType(List.class, Person.class);
+List<Person> peopleList = mapper.readValue(peopleResponse.returnContent().asString(), collectionType);
+
+Response janeResponse = executor.execute(Request.Get("http://myservice/people/jane"));
+Person jane = mapper.readValue(janeResponse.returnContent().asString(), Person.class);
+
+String jsonSend = mapper.writeValueAsString(new Person("John"));
+Request.Post("http://myservice/people").bodyString(jsonSend, ContentType.APPLICATION_JSON);
 ```
 
 This is where TypedRest comes in. TypedRest is a .NET and Java library for consuming RESTful APIs that behave in a "predictable" way. Rather than applying your knowledge about how a REST collection usually behaves you simply tell the library that this particular endpoint *is* a collection and get a collection-like interface in return.
@@ -16,7 +27,7 @@ This is where TypedRest comes in. TypedRest is a .NET and Java library for consu
 EntryEndpoint myService = new EntryEndpoint(URI.create("http://myservice/"));
 CollectionEndpoint<> people = new CollectionEndpointImpl<>(myService, "people", Person.class);
 
-Iterable<> peopleList = people.readAll();
+Collection<> peopleList = people.readAll();
 Person jane = people.get("jane").read();
 people.create(new Person("john"));
 ```
