@@ -24,9 +24,9 @@ This is where TypedRest comes in. TypedRest is a .NET and Java library for consu
 
 ```java
 EntryEndpoint myService = new EntryEndpoint(URI.create("http://myservice/"));
-CollectionEndpoint<> people = new CollectionEndpointImpl<>(myService, "people", Person.class);
+CollectionEndpoint<Person> people = new CollectionEndpointImpl<>(myService, "people", Person.class);
 
-Collection<> peopleList = people.readAll();
+List<Person> peopleList = people.readAll();
 Person jane = people.get("jane").read();
 people.create(new Person("john"));
 ```
@@ -49,7 +49,7 @@ The consuming code could look this:
 
 ```java
 MyServiceEndpoint myService = new MyServiceEndpoint(URI.create("http://myservice/"));
-Iterable<> peopleList = myService.People.readAll();
+List<Person> peopleList = myService.People.readAll();
 Person jane = myService.getPeople().get("jane").read();
 myService.getPeople().create(new Person("john"));
 ```
