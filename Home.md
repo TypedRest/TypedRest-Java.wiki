@@ -11,8 +11,7 @@ Executor executor = Executor.newInstance();
 ObjectMapper mapper = new ObjectMapper();
 
 Response peopleResponse = executor.execute(Request.Get("http://myservice/people"));
-JavaType collectionType = mapper.getTypeFactory().constructCollectionType(List.class, Person.class);
-List<Person> peopleList = mapper.readValue(peopleResponse.returnContent().asString(), collectionType);
+List<Person> peopleList = mapper.readValue(peopleResponse.returnContent().asString(), new TypeReference<List<Person>>() {});
 
 Response janeResponse = executor.execute(Request.Get("http://myservice/people/jane"));
 Person jane = mapper.readValue(janeResponse.returnContent().asString(), Person.class);
