@@ -49,7 +49,7 @@ The consuming code could look this:
 
 ```java
 MyServiceEndpoint myService = new MyServiceEndpoint(URI.create("http://myservice/"));
-List<Person> peopleList = myService.People.readAll();
+List<Person> peopleList = myService.getPeople().readAll();
 Person jane = myService.getPeople().get("jane").read();
 myService.getPeople().create(new Person("john"));
 ```
