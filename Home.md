@@ -85,9 +85,9 @@ class MyServiceEndpoint extends EntryEndpoint {
 // AbstractCollectionEndpoint<TEntity, TElementEndpoint> is the superclass of CollectionEndpointImpl<TEntity>.
 // The TElementEndpoint type argument allows you to customize the specific type of element endpoint it creates.
 class PersonCollectionEndpoint extends AbstractCollectionEndpoint<Person, PersonEndpoint> {
-  public PersonCollectionEndpoint(Endpoint parent) {
+  public PersonCollectionEndpoint(Endpoint referrer) {
     // Hard-coding the relative URI and class type here makes the constructor signature nicer
-    super(parent, "people", People.class);
+    super(referrer, "people", People.class);
   }
 
   @Override
@@ -97,8 +97,8 @@ class PersonCollectionEndpoint extends AbstractCollectionEndpoint<Person, Person
 }
 
 class PersonEndpoint extends ElementEndpointImpl<Person> {
-  public PersonEndpoint(Endpoint parent, URI relativeURI) {
-    super(parent, relativeURI, Person.class);
+  public PersonEndpoint(Endpoint referrer, URI relativeURI) {
+    super(referrer, relativeURI, Person.class);
   }
 
   // ActionEndpoint is a specific type of trigger endpoint that takes no input and provides no output
